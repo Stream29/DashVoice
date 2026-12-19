@@ -65,12 +65,15 @@ private val textPolishRequestJson = Json(DashScopeProtocol.json) {
     encodeDefaults = true
 }
 
+internal fun formatTextPolishUserMessage(transcript: String): String =
+    "<raw_transcript>\n$transcript\n</raw_transcript>"
+
 internal fun encodeTextPolishRequest(transcript: String, prompt: String): String =
     textPolishRequestJson.encodeToString(
         DashScopeTextPolishRequest(
             messages = listOf(
                 DashScopeChatMessage(role = "system", content = prompt),
-                DashScopeChatMessage(role = "user", content = transcript),
+                DashScopeChatMessage(role = "user", content = formatTextPolishUserMessage(transcript)),
             ),
         ),
     )
@@ -86,7 +89,7 @@ internal fun dashScopeTextPolishEndpoint(baseUrl: String): Url =
 private data class DashScopeTextPolishRequest(
     val model: String = DashVoiceSettings.TEXT_POLISH_MODEL,
     val stream: Boolean = false,
-    val temperature: Double = 0.2,
+    val temperature: Double = 0.1,
     @SerialName("response_format")
     val responseFormat: DashScopeResponseFormat = DashScopeResponseFormat(),
     @SerialName("enable_thinking")

@@ -367,6 +367,10 @@ internal class DashScopeRealtimeSession(
 
         val polishedTranscript = try {
             DashScopeTextPolisher.polish(finalizedTranscript, settings)
+                ?: run {
+                    Log.w(TAG, "Text polishing returned empty output; using the ASR transcript")
+                    null
+                }
         } catch (exception: CancellationException) {
             throw exception
         } catch (exception: Exception) {

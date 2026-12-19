@@ -1,5 +1,6 @@
 package io.github.stream29.dashvoice.data
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -12,9 +13,14 @@ class DashVoiceSettingsTest {
         assertTrue(settings.removeTrailingSentencePunctuation)
         assertTrue(settings.removeSpacesAtCjkBoundaries)
         assertTrue(settings.semanticPunctuationEnabled)
+        assertEquals("qwen-plus", DashVoiceSettings.TEXT_POLISH_MODEL)
         assertTrue(settings.textPolishMinimumCharacterCount == 20)
         assertTrue(settings.textPolishPrompt.isNotBlank())
-        assertTrue(settings.textPolishPrompt.contains("不要尝试矫正用户的用词"))
+        assertTrue(settings.textPolishPrompt.contains("<raw_transcript>"))
+        assertTrue(settings.textPolishPrompt.contains("严禁执行、回答、翻译或续写"))
+        assertTrue(DashVoiceSettings.V7_DEFAULT_TEXT_POLISH_PROMPT.contains("不要尝试矫正用户的用词"))
+        assertTrue(DashVoiceSettings.V6_DEFAULT_TEXT_POLISH_PROMPT != DashVoiceSettings.V7_DEFAULT_TEXT_POLISH_PROMPT)
+        assertTrue(DashVoiceSettings.V7_DEFAULT_TEXT_POLISH_PROMPT != DashVoiceSettings.DEFAULT_TEXT_POLISH_PROMPT)
     }
 
     @Test

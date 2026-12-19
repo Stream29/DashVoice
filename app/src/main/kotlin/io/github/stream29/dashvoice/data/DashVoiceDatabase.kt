@@ -8,7 +8,7 @@ import androidx.room.migration.Migration
 
 @Database(
     entities = [ConfigurationEntity::class],
-    version = 7,
+    version = 8,
     exportSchema = true,
 )
 abstract class DashVoiceDatabase : RoomDatabase() {
@@ -32,6 +32,7 @@ abstract class DashVoiceDatabase : RoomDatabase() {
                         MIGRATION_4_5,
                         MIGRATION_5_6,
                         MIGRATION_6_7,
+                        MIGRATION_7_8,
                     )
                     .build()
                     .also { instance = it }
@@ -96,7 +97,7 @@ abstract class DashVoiceDatabase : RoomDatabase() {
                 "ALTER TABLE configuration " +
                     "ADD COLUMN text_polish_prompt TEXT NOT NULL DEFAULT ''",
             )
-            val defaultPrompt = DashVoiceSettings.DEFAULT_TEXT_POLISH_PROMPT
+            val defaultPrompt = DashVoiceSettings.V6_DEFAULT_TEXT_POLISH_PROMPT
                 .replace("'", "''")
             database.execSQL(
                 "UPDATE configuration SET text_polish_prompt = '$defaultPrompt'",
@@ -104,13 +105,25 @@ abstract class DashVoiceDatabase : RoomDatabase() {
         }
 
         private val MIGRATION_6_7 = Migration(6, 7) { database ->
-            val previousPrompt = DashVoiceSettings.PREVIOUS_DEFAULT_TEXT_POLISH_PROMPT
+            val previousPrompt = DashVoiceSettings.V6_DEFAULT_TEXT_POLISH_PROMPT
                 .replace("'", "''")
-            val revisedPrompt = DashVoiceSettings.DEFAULT_TEXT_POLISH_PROMPT
+            val revisedPrompt = DashVoiceSettings.V7_DEFAULT_TEXT_POLISH_PROMPT
                 .replace("'", "''")
             database.execSQL(
                 "UPDATE configuration SET text_polish_prompt = '$revisedPrompt' " +
                     "WHERE text_polish_prompt = '$previousPrompt'",
+            )
+        }
+
+        internal val MIGRATION_7_8 = Migration(7, 8) { database ->
+            database.execSQL(
+                "UPDATE configuration SET text_polish_prompt = ? " +
+                    "WHERE text_polish_prompt IN (?, ?)",
+                arrayOf(
+                    DashVoiceSettings.DEFAULT_TEXT_POLISH_PROMPT,
+                    DashVoiceSettings.V7_DEFAULT_TEXT_POLISH_PROMPT,
+                    DashVoiceSettings.V6_DEFAULT_TEXT_POLISH_PROMPT,
+                ),
             )
         }
     }

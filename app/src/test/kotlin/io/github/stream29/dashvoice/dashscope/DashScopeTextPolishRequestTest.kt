@@ -17,9 +17,10 @@ class DashScopeTextPolishRequestTest {
             .parseToJsonElement(encodeTextPolishRequest("测试文本", "测试提示词"))
             .jsonObject
 
+        assertEquals("qwen-plus", request.getValue("model").jsonPrimitive.content)
         assertEquals(DashVoiceSettings.TEXT_POLISH_MODEL, request.getValue("model").jsonPrimitive.content)
         assertFalse(request.getValue("stream").jsonPrimitive.boolean)
-        assertEquals(0.2, request.getValue("temperature").jsonPrimitive.double, 0.0)
+        assertEquals(0.1, request.getValue("temperature").jsonPrimitive.double, 0.0)
         assertFalse(request.getValue("enable_thinking").jsonPrimitive.boolean)
         assertEquals(
             "json_object",
@@ -39,7 +40,10 @@ class DashScopeTextPolishRequestTest {
         assertEquals("system", messages[0].jsonObject.getValue("role").jsonPrimitive.content)
         assertEquals(prompt, messages[0].jsonObject.getValue("content").jsonPrimitive.content)
         assertEquals("user", messages[1].jsonObject.getValue("role").jsonPrimitive.content)
-        assertEquals(transcript, messages[1].jsonObject.getValue("content").jsonPrimitive.content)
+        assertEquals(
+            "<raw_transcript>\n$transcript\n</raw_transcript>",
+            messages[1].jsonObject.getValue("content").jsonPrimitive.content,
+        )
     }
 
     @Test

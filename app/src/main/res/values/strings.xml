@@ -30,9 +30,9 @@
     <string name="semantic_segmentation_help">Uses sentence meaning instead of pauses. Finish voice input manually with the main button.</string>
     <string name="text_polishing_title">Text polishing</string>
     <string name="text_polish_minimum_characters_label">Minimum characters for text polishing</string>
-    <string name="text_polish_minimum_characters_help">Counts letters and digits only. Shorter input is committed directly; longer input is polished with qwen-flash.</string>
+    <string name="text_polish_minimum_characters_help">Counts letters and digits only. Input reaching this length or containing mid-sentence break punctuation (。！？) is polished with qwen-plus; other short input is committed directly.</string>
     <string name="text_polish_prompt_label">Text-polishing prompt</string>
-    <string name="text_polish_prompt_help">This is sent as the system prompt. It must instruct the model to return {"text":"..."}.</string>
+    <string name="text_polish_prompt_help">Sent as the system prompt while the transcript is wrapped in &lt;raw_transcript&gt; tags. It must instruct the model to return {"text":"..."}.</string>
     <string name="vad_silence_duration_label">End-of-speech silence (ms)</string>
     <string name="vad_silence_duration_help">200–6000 ms. Lower values finish sooner; higher values tolerate natural
         pauses.
@@ -43,7 +43,7 @@
     </string>
     <string name="transcript_formatting_title">Transcript formatting</string>
     <string name="remove_trailing_punctuation_label">Remove trailing sentence punctuation</string>
-    <string name="remove_trailing_punctuation_help">Keeps punctuation between sentences and removes it only at the end of the completed input.</string>
+    <string name="remove_trailing_punctuation_help">Keeps punctuation between sentences as well as trailing question and exclamation marks, and removes other punctuation at the end of the completed input.</string>
     <string name="remove_cjk_boundary_spaces_label">Remove spaces between CJK and English</string>
     <string name="remove_cjk_boundary_spaces_help">Removes spaces at Chinese, Japanese, or Korean boundaries with English letters or numbers.</string>
     <string name="section_recognition_test">Recognition test</string>

@@ -7,7 +7,7 @@ internal object TranscriptNormalizer {
     private val hanToHan = Regex("(\\p{IsHan})[\\s\\p{Zs}]+(?=\\p{IsHan})")
     private val cjkToLatinOrDigit = Regex("($CJK_CHARACTER)\\s+([A-Za-z0-9])")
     private val latinOrDigitToCjk = Regex("([A-Za-z0-9])\\s+($CJK_CHARACTER)")
-    private val trailingSentencePunctuation = Regex("[。！？；：，、…．.!?;:]+$")
+    private val trailingSentencePunctuation = Regex("[。；：，、…．.;:]+$")
 
     fun normalize(
         text: String,

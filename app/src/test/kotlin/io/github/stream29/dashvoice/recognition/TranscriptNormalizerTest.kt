@@ -95,11 +95,35 @@ class TranscriptNormalizerTest {
     }
 
     @Test
-    fun removesOnlyParagraphTrailingSentencePunctuation() {
+    fun removesOnlyParagraphTrailingNonQuestionExclamationPunctuation() {
         assertEquals(
             "第一句。第二句",
             TranscriptNormalizer.finalize(
+                text = "第一句。第二句。",
+                removeTrailingSentencePunctuation = true,
+                removeSpacesAtCjkBoundaries = true,
+            ),
+        )
+        assertEquals(
+            "第一句。第二句？！",
+            TranscriptNormalizer.finalize(
                 text = "第一句。第二句？！",
+                removeTrailingSentencePunctuation = true,
+                removeSpacesAtCjkBoundaries = true,
+            ),
+        )
+        assertEquals(
+            "为什么需要加这两个新的commit类型？",
+            TranscriptNormalizer.finalize(
+                text = "为什么需要加这两个新的 commit 类型？",
+                removeTrailingSentencePunctuation = true,
+                removeSpacesAtCjkBoundaries = true,
+            ),
+        )
+        assertEquals(
+            "真的吗?!",
+            TranscriptNormalizer.finalize(
+                text = "真的吗?!",
                 removeTrailingSentencePunctuation = true,
                 removeSpacesAtCjkBoundaries = true,
             ),
